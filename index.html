@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recorrido Histórico: Avenida Urdaneta y Casco Histórico de Caracas</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-950: #040d1a;
+      --navy-900: #081830;
+      --navy-800: #0d2447;
+      --navy-700: #113264;
+      --gold-400: #fbbf24;
+      --gold-500: #f59e0b;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at 15% 15%, #113264 0%, #081830 45%, #040d1a 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .font-serif-editorial {
+      font-family: 'Playfair Display', serif;
+    }
+    .glass-panel {
+      background: rgba(13, 36, 71, 0.55);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 20px 50px rgba(4, 13, 26, 0.55);
+    }
+    .glass-card-subtle {
+      background: rgba(8, 24, 48, 0.65);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(251, 191, 36, 0.18);
+    }
+    .gold-glow {
+      box-shadow: 0 0 25px rgba(251, 191, 36, 0.35);
+    }
+    .fade-slide-in {
+      animation: fadeSlideIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.9; }
+      70% { transform: scale(1.65); opacity: 0; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+    .pulse-ring {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: pulseRing 2s infinite;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #040d1a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e3a8a;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-400 selection:text-slate-950">
+
+  <!-- PANTALLA 1: PORTADA DE INICIO (100vh) -->
+  <section id="intro-screen" class="relative min-h-screen flex flex-col justify-between px-6 py-8 md:px-14 md:py-10 overflow-hidden">
+    <!-- Decoración de fondo y silueta de El Ávila y Caracas -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden">
+      <div class="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-amber-400/10 blur-3xl"></div>
+      <div class="absolute top-1/3 -left-32 w-96 h-96 rounded-full bg-blue-500/15 blur-3xl"></div>
+      <svg class="absolute bottom-0 left-0 w-full h-64 md:h-80 opacity-20" viewBox="0 0 1440 320" preserveAspectRatio="none">
+        <!-- Silueta Cerro El Ávila -->
+        <path fill="#1e40af" d="M0,224L120,170C240,117,480,64,720,96C960,128,1200,192,1320,213L1440,235L1440,320L0,320Z"></path>
+        <!-- Silueta arquitectónica Caracas -->
+        <path fill="#040d1a" d="M0,280 L80,280 L80,230 L130,230 L130,280 L180,280 L180,210 L210,190 L240,210 L240,280 L320,280 L320,240 L410,240 L410,280 L500,280 L500,200 L530,175 L560,200 L560,280 L650,280 L650,225 L760,225 L760,280 L850,280 L850,185 L895,185 L895,280 L980,280 L980,235 L1080,235 L1080,280 L1160,280 L1160,195 L1200,165 L1240,195 L1240,280 L1440,280 L1440,320 L0,320 Z"></path>
+      </svg>
+    </div>
+
+    <!-- Header superior portada -->
+    <header class="relative z-10 flex items-center justify-between max-w-6xl w-full mx-auto">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-slate-950 font-bold shadow-lg">
+          CCS
+        </div>
+        <div>
+          <span class="text-xs uppercase tracking-[0.25em] text-amber-400 font-semibold block">Guía Patrimonial</span>
+          <span class="text-sm text-slate-300 font-medium">Avenida Urdaneta · Caracas</span>
+        </div>
+      </div>
+      <div class="hidden sm:flex items-center gap-2 px-4 py-1.5 rounded-full glass-card-subtle text-xs text-slate-300">
+        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+        Ruta Peatonal Interactiva
+      </div>
+    </header>
+
+    <!-- Contenido central portada -->
+    <main class="relative z-10 max-w-4xl mx-auto text-center my-auto py-12">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-300 text-xs font-semibold uppercase tracking-widest mb-6">
+        <span>Cronograma Cultural e Histórico</span>
+      </div>
+      <h1 class="font-serif-editorial text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white leading-[1.1] mb-6">
+        Iniciemos el recorrido por el <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-400 to-yellow-200">Casco Histórico</span> de Caracas
+      </h1>
+      <p class="text-base sm:text-lg md:text-xl text-slate-300 max-w-2xl mx-auto leading-relaxed mb-10">
+        Un viaje paso a paso desde el Palacio de Miraflores hasta el Panteón Nacional a lo largo de la emblemática Avenida Urdaneta y sus alrededores fundacionales.
+      </p>
+
+      <!-- Métricas del recorrido -->
+      <div class="grid grid-cols-3 gap-3 sm:gap-6 max-w-xl mx-auto mb-10">
+        <div class="glass-card-subtle rounded-2xl p-4">
+          <div class="text-2xl sm:text-3xl font-bold text-amber-400">6</div>
+          <div class="text-xs sm:text-sm text-slate-300 mt-1">Paradas Clave</div>
+        </div>
+        <div class="glass-card-subtle rounded-2xl p-4">
+          <div class="text-2xl sm:text-3xl font-bold text-amber-400">4h 15m</div>
+          <div class="text-xs sm:text-sm text-slate-300 mt-1">09:00 – 13:15</div>
+        </div>
+        <div class="glass-card-subtle rounded-2xl p-4">
+          <div class="text-2xl sm:text-3xl font-bold text-amber-400">2.8 km</div>
+          <div class="text-xs sm:text-sm text-slate-300 mt-1">Ruta Peatonal</div>
+        </div>
+      </div>
+
+      <!-- Botón de acción principal -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <button onclick="startTour()" class="group relative inline-flex items-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 font-bold text-base sm:text-lg shadow-xl hover:from-amber-300 hover:to-amber-400 transition-all duration-300 gold-glow cursor-pointer">
+          <span>Comenzar Recorrido</span>
+          <svg class="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+        </button>
+      </div>
+    </main>
+
+    <!-- Footer portada -->
+    <footer class="relative z-10 text-center text-xs text-slate-400 max-w-6xl mx-auto">
+      Parroquia Catedral & Altagracia · Caracas, Venezuela
+    </footer>
+  </section>
+
+  <!-- PANTALLA 2: APLICACIÓN INTERACTIVA DEL RECORRIDO -->
+  <div id="tour-screen" class="hidden min-h-screen flex flex-col">
+    <!-- Barra de navegación superior -->
+    <header class="sticky top-0 z-30 bg-[#040d1a]/85 backdrop-blur-md border-b border-white/10 px-4 sm:px-8 py-3.5">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <button onclick="backToIntro()" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white transition cursor-pointer" title="Volver al inicio">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+            </svg>
+          </button>
+          <div>
+            <h2 class="font-serif-editorial text-lg sm:text-xl font-bold text-white leading-tight">Casco Histórico · Av. Urdaneta</h2>
+            <p class="text-xs text-amber-400 font-medium" id="header-progress-text">Parada 1 de 6 · 09:00 AM</p>
+          </div>
+        </div>
+
+        <!-- Barra de progreso central -->
+        <div class="hidden md:flex items-center gap-3 flex-1 max-w-md mx-6">
+          <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+            <div id="progress-bar" class="h-full bg-gradient-to-r from-amber-400 to-yellow-300 transition-all duration-500" style="width: 16.66%"></div>
+          </div>
+          <span id="progress-percent" class="text-xs font-bold text-amber-400 w-10 text-right">17%</span>
+        </div>
+
+        <!-- Controles de simulación -->
+        <div class="flex items-center gap-2">
+          <button id="sim-btn" onclick="toggleSimulation()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/40 text-amber-300 text-xs sm:text-sm font-semibold transition cursor-pointer">
+            <span id="sim-icon">▶</span>
+            <span id="sim-label">Simular Ruta</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Selector horizontal de cronograma (Timeline Pills) -->
+    <div class="bg-[#081830]/70 border-b border-white/10 px-4 sm:px-8 py-3 overflow-x-auto">
+      <div id="timeline-pills" class="max-w-7xl mx-auto flex items-center gap-2 min-w-max">
+        <!-- Generado dinámicamente por JS -->
+      </div>
+    </div>
+
+    <!-- Contenedor principal de la parada activa -->
+    <main id="main-tour-content" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-6 sm:py-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        
+        <!-- Columna Izquierda (7 cols): Tarjeta histórica y detalles -->
+        <div id="stop-detail-card" class="lg:col-span-7 glass-panel rounded-3xl p-6 sm:p-8 fade-slide-in">
+          <!-- Cabecera de parada -->
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-300 text-xs font-bold">
+              <span>🕒</span>
+              <span id="stop-time">09:00 AM – 09:45 AM</span>
+            </div>
+            <span id="stop-badge" class="text-xs uppercase tracking-widest text-slate-400 font-semibold">Parada 01 / 06</span>
+          </div>
+
+          <h1 id="stop-title" class="font-serif-editorial text-2xl sm:text-4xl font-bold text-white mb-2">
+            Palacio de Miraflores
+          </h1>
+          <p id="stop-subtitle" class="text-sm sm:text-base text-amber-300/90 font-medium mb-6">
+            Final de la Avenida Urdaneta · Sede del Poder Ejecutivo
+          </p>
+
+          <!-- Metadatos rápidos -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-6">
+            <div class="glass-card-subtle rounded-2xl p-3.5">
+              <span class="text-[11px] uppercase tracking-wider text-slate-400 block">Fundación / Época</span>
+              <span id="stop-year" class="text-sm sm:text-base font-bold text-white mt-0.5 block">1884 – 1900</span>
+            </div>
+            <div class="glass-card-subtle rounded-2xl p-3.5">
+              <span class="text-[11px] uppercase tracking-wider text-slate-400 block">Estilo</span>
+              <span id="stop-style" class="text-sm sm:text-base font-bold text-white mt-0.5 block">Neobarroco / Republicano</span>
+            </div>
+            <div class="glass-card-subtle rounded-2xl p-3.5 col-span-2 sm:col-span-1">
+              <span class="text-[11px] uppercase tracking-wider text-slate-400 block">Tiempo Estancia</span>
+              <span id="stop-duration" class="text-sm sm:text-base font-bold text-amber-400 mt-0.5 block">45 minutos</span>
+            </div>
+          </div>
+
+          <!-- Reseña Histórica -->
+          <div class="space-y-4 text-slate-200 text-sm sm:text-base leading-relaxed mb-6">
+            <h3 class="text-xs uppercase tracking-widest text-amber-400 font-bold">Reseña Histórica</h3>
+            <p id="stop-description"></p>
+            <div class="p-4 rounded-2xl bg-[#040d1a]/60 border-l-4 border-amber-400 text-xs sm:text-sm text-slate-300">
+              <strong class="text-amber-300 block mb-1">Dato Arquitectónico e Histórico:</strong>
+              <span id="stop-fact"></span>
+            </div>
+          </div>
+
+          <!-- Checklist interactivo de observación -->
+          <div class="mb-8">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-xs uppercase tracking-widest text-amber-400 font-bold">Qué observar en esta parada</h3>
+              <span id="checklist-counter" class="text-xs text-slate-400">0/3 completados</span>
+            </div>
+            <div id="stop-checklist" class="space-y-2.5">
+              <!-- Items generados dinámicamente -->
+            </div>
+          </div>
+
+          <!-- Botones de navegación Anterior / Siguiente -->
+          <div class="flex items-center justify-between gap-4 pt-4 border-t border-white/10">
+            <button id="prev-btn" onclick="prevStop()" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/5 hover:bg-white/10 disabled:opacity-35 disabled:pointer-events-none text-white text-sm font-semibold transition cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+              </svg>
+              <span>Anterior</span>
+            </button>
+
+            <button id="next-btn" onclick="nextStop()" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 text-sm font-bold shadow-lg transition cursor-pointer">
+              <span id="next-btn-label">Siguiente Parada</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Columna Derecha (5 cols): Mapa Esquemático SVG + Conexión Peatonal -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="glass-panel rounded-3xl p-5 sm:p-6">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h3 class="font-serif-editorial text-lg font-bold text-white">Mapa Esquemático de Ruta</h3>
+                <p class="text-xs text-slate-400">Haz clic en cualquier nodo para saltar a esa parada</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-blue-500/20 text-blue-300 text-[11px] font-semibold border border-blue-400/20">
+                Norte ↑ El Ávila
+              </span>
+            </div>
+
+            <!-- SVG Interactivo del Casco Histórico y Av. Urdaneta -->
+            <div class="relative rounded-2xl bg-[#040d1a]/85 border border-white/10 p-3 overflow-hidden">
+              <svg viewBox="0 0 420 360" class="w-full h-auto select-none">
+                <defs>
+                  <linearGradient id="routeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#fbbf24" />
+                    <stop offset="100%" stop-color="#38bdf8" />
+                  </linearGradient>
+                  <filter id="glow">
+                    <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                    <feMerge>
+                      <feMergeNode in="coloredBlur"/>
+                      <feMergeNode in="SourceGraphic"/>
+                    </feMerge>
+                  </filter>
+                </defs>
+
+                <!-- Cuadrícula urbana sutil -->
+                <g stroke="#1e293b" stroke-width="1" opacity="0.6">
+                  <line x1="20" y1="60" x2="400" y2="60" />
+                  <line x1="20" y1="130" x2="400" y2="130" />
+                  <line x1="20" y1="200" x2="400" y2="200" />
+                  <line x1="20" y1="270" x2="400" y2="270" />
+                  <line x1="70" y1="20" x2="70" y2="340" />
+                  <line x1="165" y1="20" x2="165" y2="340" />
+                  <line x1="255" y1="20" x2="255" y2="340" />
+                  <line x1="345" y1="20" x2="345" y2="340" />
+                </g>
+
+                <!-- Eje Vial: Avenida Urdaneta -->
+                <line x1="30" y1="130" x2="390" y2="130" stroke="#1e3a8a" stroke-width="10" stroke-linecap="round" />
+                <text x="195" y="116" fill="#60a5fa" font-size="9" font-weight="700" letter-spacing="2" text-anchor="middle">AVENIDA URDANETA</text>
+
+                <!-- Eje Vial: Bulevar Panteón -->
+                <line x1="345" y1="45" x2="345" y2="200" stroke="#1e3a8a" stroke-width="7" stroke-linecap="round" />
+                <text x="356" y="88" fill="#64748b" font-size="8" font-weight="600" transform="rotate(90 356,88)">BULEVAR PANTEÓN</text>
+
+                <!-- Trazado completo base (inactivo) -->
+                <polyline points="65,130 165,130 165,205 165,275 255,275 345,50"
+                          fill="none" stroke="#334155" stroke-width="4" stroke-dasharray="6 4" stroke-linejoin="round" />
+
+                <!-- Trazado activo iluminado dinámicamente -->
+                <polyline id="active-route-line" points="65,130"
+                          fill="none" stroke="url(#routeGrad)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)" />
+
+                <!-- Nodos de las 6 paradas -->
+                <!-- 0: Miraflores -->
+                <g class="cursor-pointer" onclick="goToStop(0)">
+                  <circle id="ring-0" cx="65" cy="130" r="14" fill="#fbbf24" opacity="0.35" class="pulse-ring" />
+                  <circle id="node-0" cx="65" cy="130" r="9" fill="#fbbf24" stroke="#040d1a" stroke-width="2.5" />
+                  <text x="65" y="154" fill="#f8fafc" font-size="10" font-weight="700" text-anchor="middle">1. Miraflores</text>
+                </g>
+
+                <!-- 1: Santa Capilla -->
+                <g class="cursor-pointer" onclick="goToStop(1)">
+                  <circle id="ring-1" cx="165" cy="130" r="14" fill="#fbbf24" opacity="0" />
+                  <circle id="node-1" cx="165" cy="130" r="8" fill="#1e293b" stroke="#94a3b8" stroke-width="2" />
+                  <text x="165" y="103" fill="#cbd5e1" font-size="10" font-weight="600" text-anchor="middle">2. Santa Capilla</text>
+                </g>
+
+                <!-- 2: Plaza Bolívar -->
+                <g class="cursor-pointer" onclick="goToStop(2)">
+                  <circle id="ring-2" cx="165" cy="205" r="14" fill="#fbbf24" opacity="0" />
+                  <circle id="node-2" cx="165" cy="205" r="8" fill="#1e293b" stroke="#94a3b8" stroke-width="2" />
+                  <text x="108" y="209" fill="#cbd5e1" font-size="10" font-weight="600" text-anchor="end">3. Plaza Bolívar</text>
+                </g>
+
+                <!-- 3: Capitolio Federal -->
+                <g class="cursor-pointer" onclick="goToStop(3)">
+                  <circle id="ring-3" cx="165" cy="275" r="14" fill="#fbbf24" opacity="0" />
+                  <circle id="node-3" cx="165" cy="275" r="8" fill="#1e293b" stroke="#94a3b8" stroke-width="2" />
+                  <text x="165" y="298" fill="#cbd5e1" font-size="10" font-weight="600" text-anchor="middle">4. Capitolio</text>
+                </g>
+
+                <!-- 4: Casa Natal del Libertador -->
+                <g class="cursor-pointer" onclick="goToStop(4)">
+                  <circle id="ring-4" cx="255" cy="275" r="14" fill="#fbbf24" opacity="0" />
+                  <circle id="node-4" cx="255" cy="275" r="8" fill="#1e293b" stroke="#94a3b8" stroke-width="2" />
+                  <text x="265" y="298" fill="#cbd5e1" font-size="10" font-weight="600" text-anchor="middle">5. Casa Natal</text>
+                </g>
+
+                <!-- 5: Panteón Nacional -->
+                <g class="cursor-pointer" onclick="goToStop(5)">
+                  <circle id="ring-5" cx="345" cy="50" r="14" fill="#fbbf24" opacity="0" />
+                  <circle id="node-5" cx="345" cy="50" r="8" fill="#1e293b" stroke="#94a3b8" stroke-width="2" />
+                  <text x="345" y="32" fill="#cbd5e1" font-size="10" font-weight="600" text-anchor="middle">6. Panteón Nacional</text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Indicador de traslado al siguiente tramo -->
+            <div class="mt-4 p-4 rounded-2xl glass-card-subtle flex items-start gap-3">
+              <div class="w-8 h-8 rounded-lg bg-amber-400/20 text-amber-400 flex items-center justify-center shrink-0 mt-0.5 font-bold text-sm">
+                🚶
+              </div>
+              <div>
+                <span class="text-[11px] uppercase tracking-wider text-amber-400 font-bold block">Próximo desplazamiento</span>
+                <p id="stop-transfer" class="text-xs sm:text-sm text-slate-300 mt-0.5"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- PANTALLA 3: CIERRE DEL RECORRIDO -->
+    <section id="completion-screen" class="hidden flex-1 max-w-4xl w-full mx-auto px-4 sm:px-8 py-12 flex flex-col justify-center">
+      <div class="glass-panel rounded-3xl p-8 sm:p-12 text-center fade-slide-in">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-500 text-slate-950 flex items-center justify-center text-3xl mx-auto mb-6 shadow-xl gold-glow">
+          🏛️
+        </div>
+        <span class="text-xs uppercase tracking-[0.25em] text-amber-400 font-bold">Recorrido Completado</span>
+        <h2 class="font-serif-editorial text-3xl sm:text-5xl font-bold text-white mt-2 mb-4">
+          ¡Has recorrido el corazón histórico de Caracas!
+        </h2>
+        <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto mb-8">
+          Desde el Palacio de Miraflores hasta el Panteón Nacional, exploraste más de cuatro siglos de historia republicana, colonial y arquitectónica en la Avenida Urdaneta.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl mx-auto mb-8">
+          <div class="glass-card-subtle rounded-2xl p-4">
+            <div id="final-stops-count" class="text-2xl font-bold text-amber-400">6 / 6</div>
+            <div class="text-xs text-slate-300 mt-1">Hitos Visitados</div>
+          </div>
+          <div class="glass-card-subtle rounded-2xl p-4">
+            <div id="final-checks-count" class="text-2xl font-bold text-amber-400">0 / 18</div>
+            <div class="text-xs text-slate-300 mt-1">Detalles Observados</div>
+          </div>
+          <div class="glass-card-subtle rounded-2xl p-4">
+            <div class="text-2xl font-bold text-amber-400">13:15 PM</div>
+            <div class="text-xs text-slate-300 mt-1">Hora de Cierre</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-4">
+          <button onclick="restartTour()" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 font-bold text-sm hover:from-amber-300 hover:to-amber-400 transition cursor-pointer">
+            Reiniciar Recorrido
+          </button>
+          <button onclick="backToIntro()" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-sm transition cursor-pointer">
+            Volver a la Portada
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const stops = [
+      {
+        id: 0,
+        time: "09:00 AM – 09:45 AM",
+        shortTime: "09:00 AM",
+        title: "Palacio de Miraflores",
+        shortTitle: "Miraflores",
+        subtitle: "Final de la Avenida Urdaneta · Sede del Poder Ejecutivo",
+        year: "1884 – 1900",
+        style: "Neobarroco / Ecléctico",
+        duration: "45 minutos",
+        description: "Iniciamos la ruta en el extremo oeste de la Avenida Urdaneta. Su construcción comenzó en 1884 bajo iniciativa del general Joaquín Crespo como residencia familiar, diseñada por el arquitecto italiano Giuseppe Orsi de Mombello con técnicas antisísmicas innovadoras para la época. En 1900 pasó a ser oficialmente la sede de la Presidencia de la República de Venezuela.",
+        fact: "Fue una de las primeras edificaciones de Caracas construidas con estructura interna de hierro y acero para resistir movimientos telúricos, soportando sin daños el terremoto de 1900.",
+        checklist: [
+          "Fachada principal de estilo neobarroco sobre la Avenida Urdaneta",
+          "Rejas perimetrales de hierro forjado y detalles ornamentales",
+          "Entorno histórico del Puente Miraflores y Paseo Vargas"
+        ],
+        transfer: "Caminata de 10 minutos (750 m) hacia el este por toda la Avenida Urdaneta hasta la esquina de Santa Capilla."
+      },
+      {
+        id: 1,
+        time: "09:55 AM – 10:25 AM",
+        shortTime: "09:55 AM",
+        title: "Basílica Menor de Santa Capilla",
+        shortTitle: "Santa Capilla",
+        subtitle: "Esquina de Santa Capilla, Avenida Urdaneta",
+        year: "1883",
+        style: "Neogótico Venezolano",
+        duration: "30 minutos",
+        description: "Erigida en 1883 por orden del presidente Antonio Guzmán Blanco sobre el terreno donde se celebró la primera misa tras la fundación de Caracas en 1567. Fue diseñada por el arquitecto Juan Hurtado Manrique inspirándose en la Sainte-Chapelle de París, convirtiéndose en una joya arquitectónica en pleno corazón de la Avenida Urdaneta.",
+        fact: "En su interior resguarda obras maestras de la pintura venezolana del siglo XIX, incluyendo lienzos de Arturo Michelena como 'La Multiplicación de los Panes'.",
+        checklist: [
+          "Agujas neogóticas y vitrales policromados de su fachada norte",
+          "Nave central y altar mayor con detalles dorados",
+          "Obras pictóricas de Arturo Michelena en las capillas laterales"
+        ],
+        transfer: "Descenso peatonal de 4 minutos (300 m) hacia el sur por la calle Padre Sierra rumbo a la Plaza Bolívar."
+      },
+      {
+        id: 2,
+        time: "10:30 AM – 11:15 AM",
+        shortTime: "10:30 AM",
+        title: "Plaza Bolívar y Catedral de Caracas",
+        shortTitle: "Plaza Bolívar",
+        subtitle: "Esquina de La Torre · Kilómetro Cero Fundacional",
+        year: "1567 / 1874",
+        style: "Colonial / Neoclásico",
+        duration: "45 minutos",
+        description: "Punto de partida de la cuadrícula original de Santiago de León de Caracas en 1567. En el centro destaca la estatua ecuestre del Libertador Simón Bolívar inaugurada en 1874. En su costado este se alza la Catedral Metropolitana de Caracas, reconstruida tras el terremoto de 1812 con su emblemática torre campanario.",
+        fact: "La estatua ecuestre de Simón Bolívar es una réplica exacta de la realizada por el escultor Adamo Tadolini en Lima, fundida en Múnich.",
+        checklist: [
+          "Estatua ecuestre de Simón Bolívar en el centro de la plaza",
+          "Fachada neoclásica y torre campanario de la Catedral de Caracas",
+          "Capilla de la Santísima Trinidad donde reposan los padres del Libertador"
+        ],
+        transfer: "Cruce peatonal de 3 minutos (200 m) hacia el costado suroeste de la plaza para ingresar al Palacio Federal Legislativo."
+      },
+      {
+        id: 3,
+        time: "11:20 AM – 12:00 PM",
+        shortTime: "11:20 AM",
+        title: "Palacio Federal Legislativo (Capitolio)",
+        shortTitle: "Capitolio",
+        subtitle: "Entre esquinas de San Francisco y Bolsa",
+        year: "1873 – 1877",
+        style: "Neoclásico Republicano",
+        duration: "40 minutos",
+        description: "Construido en tiempo récord durante el gobierno de Antonio Guzmán Blanco por el arquitecto Luciano Urdaneta. Su icónica cúpula elíptica bañada en oro domina el perfil urbano del casco central y alberga bajo ella el Salón Elíptico, custodio del Acta de la Independencia de Venezuela.",
+        fact: "En el plafón de la cúpula del Salón Elíptico se encuentra la monumental obra 'La Batalla de Carabobo' pintada por Martín Tovar y Tovar.",
+        checklist: [
+          "Cúpula elíptica dorada y fachadas con columnas corintias",
+          "Patio central con su fuente monumental y jardines neoclásicos",
+          "Salón Elíptico y el arca que resguarda el Acta de Independencia de 1811"
+        ],
+        transfer: "Caminata de 6 minutos (450 m) hacia el este por el casco histórico hasta la esquina de San Jacinto."
+      },
+      {
+        id: 4,
+        time: "12:05 PM – 12:35 PM",
+        shortTime: "12:05 PM",
+        title: "Casa Natal del Libertador y Museo Bolivariano",
+        shortTitle: "Casa Natal",
+        subtitle: "Esquina de San Jacinto · Parroquia Catedral",
+        year: "Siglo XVII / 1783",
+        style: "Arquitectura Colonial Caraqueña",
+        duration: "30 minutos",
+        description: "Casona colonial donde nació Simón Bolívar el 24 de julio de 1783. Restaurada cuidadosamente a inicios del siglo XX, conserva la distribución original de patios con aleros de teja roja, corredores frescos, la pila bautismal original y murales históricos pintados por Tito Salas.",
+        fact: "La pila bautismal de piedra donde Bolívar recibió el bautismo en la Catedral fue trasladada al patio principal de esta casa en 1921.",
+        checklist: [
+          "Portada colonial con el escudo de armas de la familia Bolívar",
+          "Pila bautismal original en el Patio de los Granados",
+          "Murales de Tito Salas que narran las campañas emancipadoras"
+        ],
+        transfer: "Recorrido peatonal de 12 minutos (950 m) hacia el norte cruzando nuevamente la Avenida Urdaneta por el Bulevar Panteón."
+      },
+      {
+        id: 5,
+        time: "12:45 PM – 01:15 PM",
+        shortTime: "12:45 PM",
+        title: "Panteón Nacional y Mausoleo del Libertador",
+        shortTitle: "Panteón Nacional",
+        subtitle: "Final del Bulevar Panteón · Parroquia Altagracia",
+        year: "1874 / 2013",
+        style: "Neogótico y Contemporáneo",
+        duration: "30 minutos",
+        description: "Cierre solemne del recorrido. Edificado originalmente como la Iglesia de la Santísima Trinidad en el siglo XVIII, fue transformado en Panteón Nacional en 1874 para honrar a los próceres y figuras ilustres de Venezuela. Detrás de sus torres neogóticas se alza el moderno Mausoleo del Libertador inaugurado en 2013.",
+        fact: "Las bóvedas interiores del Panteón están decoradas con 17 grandes lienzos de Tito Salas que ilustran la vida y gloria de Simón Bolívar.",
+        checklist: [
+          "Torres gemelas neogóticas frente a la Plaza Panteón",
+          "Nave central con el sarcófago monumental de bronce de Simón Bolívar",
+          "Estructura contemporánea blanca de 54 metros del Mausoleo"
+        ],
+        transfer: "Fin del recorrido histórico. Conexión cercana con transporte público en la Av. Urdaneta y estación Bellas Artes / La Hoyada."
+      }
+    ];
+
+    const routeCoords = [
+      "65,130",
+      "65,130 165,130",
+      "65,130 165,130 165,205",
+      "65,130 165,130 165,205 165,275",
+      "65,130 165,130 165,205 165,275 255,275",
+      "65,130 165,130 165,205 165,275 255,275 345,50"
+    ];
+
+    let currentStop = 0;
+    let checkedState = stops.map(() => [false, false, false]);
+    let simInterval = null;
+
+    function startTour() {
+      document.getElementById('intro-screen').classList.add('hidden');
+      document.getElementById('tour-screen').classList.remove('hidden');
+      document.getElementById('completion-screen').classList.add('hidden');
+      document.getElementById('main-tour-content').classList.remove('hidden');
+      currentStop = 0;
+      renderTimelinePills();
+      renderStop();
+    }
+
+    function backToIntro() {
+      stopSimulation();
+      document.getElementById('tour-screen').classList.add('hidden');
+      document.getElementById('intro-screen').classList.remove('hidden');
+    }
+
+    function restartTour() {
+      stopSimulation();
+      checkedState = stops.map(() => [false, false, false]);
+      currentStop = 0;
+      document.getElementById('completion-screen').classList.add('hidden');
+      document.getElementById('main-tour-content').classList.remove('hidden');
+      renderTimelinePills();
+      renderStop();
+    }
+
+    function renderTimelinePills() {
+      const container = document.getElementById('timeline-pills');
+      container.innerHTML = stops.map((s, idx) => {
+        const isActive = idx === currentStop;
+        const isVisited = idx < currentStop;
+        return `
+          <button onclick="goToStop(${idx})" class="flex items-center gap-2.5 px-3.5 py-2 rounded-xl text-left transition cursor-pointer border ${
+            isActive
+              ? 'bg-amber-400 text-slate-950 border-amber-300 font-bold shadow-md'
+              : isVisited
+              ? 'bg-blue-950/80 text-amber-200 border-amber-400/30 hover:bg-blue-900/70'
+              : 'bg-white/5 text-slate-400 border-white/10 hover:bg-white/10 hover:text-white'
+          }">
+            <span class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold ${
+              isActive ? 'bg-slate-950 text-amber-400' : isVisited ? 'bg-amber-400/20 text-amber-300' : 'bg-white/10 text-slate-300'
+            }">${idx + 1}</span>
+            <div>
+              <div class="text-[10px] leading-none opacity-80">${s.shortTime}</div>
+              <div class="text-xs font-semibold leading-tight mt-0.5">${s.shortTitle}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderStop() {
+      const s = stops[currentStop];
+      const card = document.getElementById('stop-detail-card');
+      card.classList.remove('fade-slide-in');
+      void card.offsetWidth;
+      card.classList.add('fade-slide-in');
+
+      // Header y barra progreso
+      const pct = Math.round(((currentStop + 1) / stops.length) * 100);
+      document.getElementById('header-progress-text').textContent = `Parada ${currentStop + 1} de ${stops.length} · ${s.shortTime}`;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+      document.getElementById('progress-percent').textContent = `${pct}%`;
+
+      // Contenido textual
+      document.getElementById('stop-time').textContent = s.time;
+      document.getElementById('stop-badge').textContent = `Parada 0${currentStop + 1} / 0${stops.length}`;
+      document.getElementById('stop-title').textContent = s.title;
+      document.getElementById('stop-subtitle').textContent = s.subtitle;
+      document.getElementById('stop-year').textContent = s.year;
+      document.getElementById('stop-style').textContent = s.style;
+      document.getElementById('stop-duration').textContent = s.duration;
+      document.getElementById('stop-description').textContent = s.description;
+      document.getElementById('stop-fact').textContent = s.fact;
+      document.getElementById('stop-transfer').textContent = s.transfer;
+
+      // Checklist
+      renderChecklist();
+
+      // Botones navegación
+      document.getElementById('prev-btn').disabled = currentStop === 0;
+      document.getElementById('next-btn-label').textContent =
+        currentStop === stops.length - 1 ? 'Finalizar Recorrido' : 'Siguiente Parada';
+
+      // Actualizar mapa SVG
+      updateMap();
+      renderTimelinePills();
+    }
+
+    function renderChecklist() {
+      const s = stops[currentStop];
+      const listEl = document.getElementById('stop-checklist');
+      const doneCount = checkedState[currentStop].filter(Boolean).length;
+      document.getElementById('checklist-counter').textContent = `${doneCount}/${s.checklist.length} completados`;
+
+      listEl.innerHTML = s.checklist.map((item, i) => {
+        const checked = checkedState[currentStop][i];
+        return `
+          <label onclick="toggleCheck(${i})" class="flex items-center gap-3 p-3 rounded-xl border transition cursor-pointer ${
+            checked
+              ? 'bg-amber-400/15 border-amber-400/40 text-amber-100'
+              : 'bg-white/5 border-white/10 text-slate-300 hover:bg-white/10'
+          }">
+            <div class="w-5 h-5 rounded-md flex items-center justify-center border transition shrink-0 ${
+              checked ? 'bg-amber-400 border-amber-400 text-slate-950 font-bold' : 'border-slate-500'
+            }">
+              ${checked ? '✓' : ''}
+            </div>
+            <span class="text-xs sm:text-sm ${checked ? 'line-through opacity-85' : ''}">${item}</span>
+          </label>
+        `;
+      }).join('');
+    }
+
+    function toggleCheck(itemIndex) {
+      checkedState[currentStop][itemIndex] = !checkedState[currentStop][itemIndex];
+      renderChecklist();
+    }
+
+    function updateMap() {
+      document.getElementById('active-route-line').setAttribute('points', routeCoords[currentStop]);
+      stops.forEach((_, idx) => {
+        const node = document.getElementById(`node-${idx}`);
+        const ring = document.getElementById(`ring-${idx}`);
+        if (idx === currentStop) {
+          node.setAttribute('fill', '#fbbf24');
+          node.setAttribute('stroke', '#040d1a');
+          node.setAttribute('r', '9.5');
+          ring.setAttribute('opacity', '0.45');
+          ring.classList.add('pulse-ring');
+        } else if (idx < currentStop) {
+          node.setAttribute('fill', '#38bdf8');
+          node.setAttribute('stroke', '#040d1a');
+          node.setAttribute('r', '8');
+          ring.setAttribute('opacity', '0');
+          ring.classList.remove('pulse-ring');
+        } else {
+          node.setAttribute('fill', '#1e293b');
+          node.setAttribute('stroke', '#94a3b8');
+          node.setAttribute('r', '8');
+          ring.setAttribute('opacity', '0');
+          ring.classList.remove('pulse-ring');
+        }
+      });
+    }
+
+    function goToStop(idx) {
+      document.getElementById('completion-screen').classList.add('hidden');
+      document.getElementById('main-tour-content').classList.remove('hidden');
+      currentStop = idx;
+      renderStop();
+    }
+
+    function prevStop() {
+      if (currentStop > 0) {
+        currentStop--;
+        renderStop();
+      }
+    }
+
+    function nextStop() {
+      if (currentStop < stops.length - 1) {
+        currentStop++;
+        renderStop();
+      } else {
+        stopSimulation();
+        showCompletion();
+      }
+    }
+
+    function showCompletion() {
+      document.getElementById('main-tour-content').classList.add('hidden');
+      document.getElementById('completion-screen').classList.remove('hidden');
+      const totalChecks = checkedState.flat().filter(Boolean).length;
+      document.getElementById('final-checks-count').textContent = `${totalChecks} / 18`;
+    }
+
+    function toggleSimulation() {
+      if (simInterval) {
+        stopSimulation();
+      } else {
+        document.getElementById('sim-icon').textContent = '⏸';
+        document.getElementById('sim-label').textContent = 'Pausar Ruta';
+        simInterval = setInterval(() => {
+          if (currentStop < stops.length - 1) {
+            currentStop++;
+            renderStop();
+          } else {
+            stopSimulation();
+            showCompletion();
+          }
+        }, 3200);
+      }
+    }
+
+    function stopSimulation() {
+      if (simInterval) {
+        clearInterval(simInterval);
+        simInterval = null;
+      }
+      document.getElementById('sim-icon').textContent = '▶';
+      document.getElementById('sim-label').textContent = 'Simular Ruta';
+    }
+  </script>
+</body>
+</html>
